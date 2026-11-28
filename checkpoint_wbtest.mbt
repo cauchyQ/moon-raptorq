@@ -1,7 +1,7 @@
 ///|
 fn checkpoint_reseal(content : Bytes) -> Bytes {
   let output = @buffer.Buffer::Buffer()
-  output.write_bytes(content[:])
+  output.write_bytesview(content[:])
   output.write_uint_be(checkpoint_crc(content))
   output.to_bytes()
 }

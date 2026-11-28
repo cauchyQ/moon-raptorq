@@ -174,7 +174,7 @@ pub fn ObjectDecoder::decode(self : ObjectDecoder) -> Bytes? {
   }
   let output = @buffer.Buffer::Buffer()
   for block in self.completed {
-    output.write_bytes(block.unwrap()[:])
+    output.write_bytesview(block.unwrap()[:])
   }
   Some(output.to_bytes())
 }

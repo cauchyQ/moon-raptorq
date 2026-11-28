@@ -15,7 +15,7 @@ test "object framer demultiplexes source block numbers across chunk boundaries" 
   let bytes = @buffer.Buffer::Buffer()
   for id in 0..<16 {
     for index in [2, 0, 1] {
-      bytes.write_bytes(
+      bytes.write_bytesview(
         encoder
         .config()
         .packet(index, blocks[index].packet(id).unwrap())
@@ -76,7 +76,9 @@ test "every source block including block fifteen survives wire roundtrip" {
   let packets = @buffer.Buffer::Buffer()
   for index in 0..<16 {
     let symbol = @moon-raptorq.Packet::new(16777215 - index, b"x").unwrap()
-    packets.write_bytes(config.packet(index, symbol).unwrap().serialize()[:])
+    packets.write_bytesview(
+      config.packet(index, symbol).unwrap().serialize()[:],
+    )
   }
   let parsed = reader.push(packets.to_bytes()).unwrap()
   assert_eq(parsed.length(), 16)

@@ -30,7 +30,7 @@ fn main raise {
     .unwrap()
     |> ignore
     let recovered = decoder.decode().unwrap().unwrap()
-    output.write_bytes(info.reassemble_block(block, recovered).unwrap()[:])
+    output.write_bytesview(info.reassemble_block(block, recovered).unwrap()[:])
   }
   assert_eq(output.to_bytes(), source)
   println(

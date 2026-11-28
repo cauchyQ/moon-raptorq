@@ -20,7 +20,7 @@ test "independent aligned layout 0" {
         bytes[3].to_int()
       decoder.push(id, bytes[4:].to_owned()).unwrap() |> ignore
     }
-    output.write_bytes(
+    output.write_bytesview(
       info.reassemble_block(0, decoder.decode().unwrap().unwrap()).unwrap()[:],
     )
   }
@@ -40,7 +40,7 @@ test "independent aligned layout 0" {
         bytes[3].to_int()
       decoder.push(id, bytes[4:].to_owned()).unwrap() |> ignore
     }
-    output.write_bytes(
+    output.write_bytesview(
       info.reassemble_block(1, decoder.decode().unwrap().unwrap()).unwrap()[:],
     )
   }
@@ -74,7 +74,7 @@ test "independent aligned layout 1" {
         bytes[3].to_int()
       decoder.push(id, bytes[4:].to_owned()).unwrap() |> ignore
     }
-    output.write_bytes(
+    output.write_bytesview(
       info.reassemble_block(0, decoder.decode().unwrap().unwrap()).unwrap()[:],
     )
   }
@@ -96,7 +96,7 @@ test "independent aligned layout 1" {
         bytes[3].to_int()
       decoder.push(id, bytes[4:].to_owned()).unwrap() |> ignore
     }
-    output.write_bytes(
+    output.write_bytesview(
       info.reassemble_block(1, decoder.decode().unwrap().unwrap()).unwrap()[:],
     )
   }
@@ -118,7 +118,7 @@ test "independent aligned layout 1" {
         bytes[3].to_int()
       decoder.push(id, bytes[4:].to_owned()).unwrap() |> ignore
     }
-    output.write_bytes(
+    output.write_bytesview(
       info.reassemble_block(2, decoder.decode().unwrap().unwrap()).unwrap()[:],
     )
   }
@@ -160,7 +160,7 @@ test "independent aligned layout 2" {
         bytes[3].to_int()
       decoder.push(id, bytes[4:].to_owned()).unwrap() |> ignore
     }
-    output.write_bytes(
+    output.write_bytesview(
       info.reassemble_block(0, decoder.decode().unwrap().unwrap()).unwrap()[:],
     )
   }
@@ -190,7 +190,7 @@ test "independent aligned layout 2" {
         bytes[3].to_int()
       decoder.push(id, bytes[4:].to_owned()).unwrap() |> ignore
     }
-    output.write_bytes(
+    output.write_bytesview(
       info.reassemble_block(1, decoder.decode().unwrap().unwrap()).unwrap()[:],
     )
   }
@@ -220,7 +220,7 @@ test "independent aligned layout 2" {
         bytes[3].to_int()
       decoder.push(id, bytes[4:].to_owned()).unwrap() |> ignore
     }
-    output.write_bytes(
+    output.write_bytesview(
       info.reassemble_block(2, decoder.decode().unwrap().unwrap()).unwrap()[:],
     )
   }
@@ -250,7 +250,7 @@ test "independent aligned layout 2" {
         bytes[3].to_int()
       decoder.push(id, bytes[4:].to_owned()).unwrap() |> ignore
     }
-    output.write_bytes(
+    output.write_bytesview(
       info.reassemble_block(3, decoder.decode().unwrap().unwrap()).unwrap()[:],
     )
   }

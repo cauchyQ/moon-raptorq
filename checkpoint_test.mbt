@@ -69,7 +69,7 @@ test "every single byte corruption of a real checkpoint is rejected" {
     )
   }
   let trailing = @buffer.Buffer::Buffer()
-  trailing.write_bytes(saved[:])
+  trailing.write_bytesview(saved[:])
   trailing.write_byte(0)
   assert_true(@moon-raptorq.restore_decoder(trailing.to_bytes()) is Err(_))
   assert_eq(stream.checkpoint(), saved)

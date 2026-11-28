@@ -21,7 +21,7 @@ pub fn ObjectPacket::serialize(self : ObjectPacket) -> Bytes {
   let bytes = self.symbol.serialize()
   let output = @buffer.Buffer::Buffer()
   output.write_byte(self.block.to_byte())
-  output.write_bytes(bytes[1:])
+  output.write_bytesview(bytes[1:])
   output.to_bytes()
 }
 

@@ -34,7 +34,7 @@ pub fn Packet::serialize(self : Packet) -> Bytes {
   out.write_byte((self.id >> 16).to_byte())
   out.write_byte(((self.id >> 8) & 255).to_byte())
   out.write_byte((self.id & 255).to_byte())
-  out.write_bytes(self.payload[:])
+  out.write_bytesview(self.payload[:])
   out.to_bytes()
 }
 

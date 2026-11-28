@@ -43,7 +43,7 @@ test "inactivation encoder matches dense output and recovers beyond the old cap"
     if k <= 256 {
       let data = @buffer.Buffer::Buffer()
       for symbol in symbols {
-        data.write_bytes(symbol[:])
+        data.write_bytesview(symbol[:])
       }
       let dense = Encoder::new(data.to_bytes(), 3).unwrap()
       for id in [0, k - 1, k, k + 11, 16777215] {

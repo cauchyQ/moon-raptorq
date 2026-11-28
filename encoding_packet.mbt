@@ -71,7 +71,7 @@ pub fn EncodingPacket::serialize(self : EncodingPacket) -> Bytes {
     out.write_byte(((self.first >> shift) & 255).to_byte())
   }
   for symbol in self.symbols {
-    out.write_bytes(symbol[:])
+    out.write_bytesview(symbol[:])
   }
   out.to_bytes()
 }

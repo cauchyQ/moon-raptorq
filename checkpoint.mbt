@@ -28,11 +28,11 @@ fn checkpoint_crc(bytes : Bytes) -> UInt32 {
 /// This outer storage envelope is project-specific, not RFC 6330 wire format.
 fn write_checkpoint(config : Config, packets : Array[Packet]) -> Bytes {
   let out = @buffer.Buffer::Buffer()
-  out.write_bytes(b"RQCP\x01\x00"[:])
+  out.write_bytesview(b"RQCP\x01\x00"[:])
   out.write_uint16_be(packets.length().to_uint16())
-  out.write_bytes(config.serialize()[:])
+  out.write_bytesview(config.serialize()[:])
   for packet in packets {
-    out.write_bytes(packet.serialize()[:])
+    out.write_bytesview(packet.serialize()[:])
   }
   out.write_uint_be(checkpoint_crc(out.to_bytes()))
   out.to_bytes()

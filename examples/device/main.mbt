@@ -9,7 +9,7 @@ fn main raise {
   let trace = @lab.trace(scenario, 20261117U, 0)
   let stream = @buffer.Buffer::Buffer()
   for sequence in trace {
-    stream.write_bytes(encoder.packet(sequence).unwrap().serialize()[:])
+    stream.write_bytesview(encoder.packet(sequence).unwrap().serialize()[:])
   }
   let received = stream.to_bytes()
   let framer = @rq.PacketFramer::new(

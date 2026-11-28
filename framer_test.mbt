@@ -2,7 +2,7 @@
 fn concatenated(packets : Array[@moon-raptorq.Packet]) -> Bytes {
   let out = @buffer.Buffer::Buffer()
   for packet in packets {
-    out.write_bytes(packet.serialize()[:])
+    out.write_bytesview(packet.serialize()[:])
   }
   out.to_bytes()
 }
@@ -76,8 +76,8 @@ test "framer rollback preserves a partial prefix" {
   let packet = @moon-raptorq.Packet::new(9, b"ab").unwrap().serialize()
   assert_eq(framer.push(packet[:3].to_owned()).unwrap().length(), 0)
   let out = @buffer.Buffer::Buffer()
-  out.write_bytes(packet[3:])
-  out.write_bytes(b"\x01\x00\x00\x00xx")
+  out.write_bytesview(packet[3:])
+  out.write_bytesview(b"\x01\x00\x00\x00xx")
   assert_true(framer.push(out.to_bytes()) is Err(_))
   assert_eq(framer.buffered(), 3)
   assert_eq(framer.parsed(), 0)

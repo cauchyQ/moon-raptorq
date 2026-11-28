@@ -129,7 +129,7 @@ pub fn Decoder::decode(self : Decoder) -> Result[Bytes?, RaptorError] {
         } else {
           payload.length()
         }
-        output.write_bytes(payload[:count])
+        output.write_bytesview(payload[:count])
       }
       return Ok(Some(output.to_bytes()))
     }

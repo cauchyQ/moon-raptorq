@@ -28,7 +28,7 @@ fn recover_data(config : Config, intermediate : Array[Array[Int32]]) -> Bytes {
     } else {
       config.symbol_size
     }
-    output.write_bytes(payload[:count])
+    output.write_bytesview(payload[:count])
   }
   output.to_bytes()
 }

@@ -205,7 +205,7 @@ pub fn TransmissionInfo::source_symbol(
     let part = self.subblock_layout(block, sub).unwrap()
     let start = (part.offset - layout.offset).to_int() +
       id * part.subsymbol_size
-    out.write_bytes(source[start:start + part.subsymbol_size])
+    out.write_bytesview(source[start:start + part.subsymbol_size])
   }
   Ok(out.to_bytes())
 }
@@ -241,7 +241,7 @@ pub fn TransmissionInfo::reassemble_block(
   for sub in 0..<self.subblocks {
     let part = self.subblock_layout(block, sub).unwrap()
     for symbol in symbols {
-      out.write_bytes(
+      out.write_bytesview(
         symbol[part.symbol_offset:part.symbol_offset + part.subsymbol_size],
       )
     }
