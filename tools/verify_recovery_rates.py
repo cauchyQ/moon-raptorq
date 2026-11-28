@@ -47,14 +47,30 @@ def main():
     parser.add_argument("--stride", type=int, default=1, help="step between selected row indices")
     parser.add_argument("--limit", type=int, help="maximum selected rows")
     parser.add_argument("--output", type=Path, help="also save JSON Lines")
+    parser.add_argument("--check-pilot", action="store_true", help="reproduce selected recorded pilot rows")
     args = parser.parse_args()
     sizes = table_rows()
     if not (0 < args.trials < (1 << 31) and 0 < args.seed < (1 << 31)
             and 0 <= args.offset < len(sizes) and args.stride > 0
             and (args.limit is None or args.limit > 0)):
         parser.error("invalid trial count or shard")
-    for k in sizes[args.offset::args.stride][:args.limit]:
-        line = json.dumps(run(k, args.trials, args.seed), separators=(",", ":"))
+    selected = sizes[args.offset::args.stride][:args.limit]
+    expected = {}
+    if args.check_pilot:
+        report = ROOT / "reports" / "recovery-pilot.jsonl"
+        for line in report.read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            expected[row["k_prime"], row["trials"], row["seed"]] = row
+        if any((k, args.trials, args.seed) not in expected for k in selected):
+            parser.error("selected rows, trial count, or seed are outside the recorded pilot")
+    for k in selected:
+        result = run(k, args.trials, args.seed)
+        if args.check_pilot:
+            reference = expected[k, args.trials, args.seed]
+            for key in ("distinct_failures", "independent_failures", "collision_failures"):
+                if result[key] != reference[key]:
+                    raise AssertionError(f"K'={k}: {key}: expected {reference[key]}, got {result[key]}")
+        line = json.dumps(result, separators=(",", ":"))
         print(line, flush=True)
         if args.output:
             with args.output.open("a", encoding="utf-8") as stream:
