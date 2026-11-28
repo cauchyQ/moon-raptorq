@@ -25,7 +25,7 @@ for i, case in enumerate(cases):
                  '    for raw in packets {', '      let bytes = @hex.decode(raw)',
                  '      let id = bytes[1].to_int() * 65536 + bytes[2].to_int() * 256 + bytes[3].to_int()',
                  '      decoder.push(id, bytes[4:].to_owned()).unwrap() |> ignore', '    }',
-                 f'    output.write_bytes(info.reassemble_block({block}, decoder.decode().unwrap().unwrap()).unwrap()[:])',
+                 f'    output.write_bytesview(info.reassemble_block({block}, decoder.decode().unwrap().unwrap()).unwrap()[:])',
                  '  }']
     body += [f'  assert_eq(output.to_bytes(), @hex.decode("{case["data"]}"))', '}']
     tests.append('\n'.join(body))
