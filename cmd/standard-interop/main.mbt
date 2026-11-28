@@ -1,5 +1,17 @@
 ///|
 fn main raise {
+  if @env.get_env_var("RAPTORQ_RECOVERY_K") is Some(k) {
+    recovery_probe(
+      @string.parse_int(k),
+      @string.parse_int(
+        @env.get_env_var("RAPTORQ_RECOVERY_TRIALS").unwrap_or("1"),
+      ),
+      @string.parse_int(
+        @env.get_env_var("RAPTORQ_RECOVERY_SEED").unwrap_or("1"),
+      ),
+    )
+    return
+  }
   let counts = if @env.get_env_var("RAPTORQ_STANDARD_QUICK") == Some("1") {
     [257, 1024, 4096]
   } else {

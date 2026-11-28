@@ -3,6 +3,7 @@ import {
   "moonbitlang/core/encoding/hex",
   "moonbitlang/core/bench",
   "moonbitlang/core/env",
+  "moonbitlang/core/string",
 }
 
 pkgtype(kind: "executable")

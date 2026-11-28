@@ -50,6 +50,7 @@ jobs:
       - run: moon version --all
       - run: moon update
       - run: python tools/verify_interop.py
+      - run: python tools/verify_recovery_rates.py --limit 8 --trials 32
       - run: python tools/verify_standard.py
       - run: python tools/verify_layout.py
       - uses: actions/upload-artifact@v4
