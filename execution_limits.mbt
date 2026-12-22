@@ -10,7 +10,7 @@ pub struct ExecutionLimits {
 pub fn ExecutionLimits::new(
   symbol_elements~ : Int64 = 16777216L,
   dense_entries~ : Int32 = 16777216,
-  sparse_entries~ : Int32 = 8388608,
+  sparse_entries~ : Int32 = 33554432,
 ) -> Result[ExecutionLimits, RaptorError] {
   if symbol_elements < 1L ||
     symbol_elements > 2147483647L ||

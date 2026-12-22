@@ -128,3 +128,36 @@ test "systematic large-block recovery bypasses solving but extra equations do no
   decoder.push(56403, b"z").unwrap() |> ignore
   assert_true(decoder.decode() is Err(ResourceLimit(_)))
 }
+
+///|
+test "striped payloads preserve repairs, recovery and late consistency checks" {
+  let src = Array::makei(24, i => {
+    Bytes::makei(37, j => ((i * 41 + j * 13) % 256).to_byte())
+  })
+  let limits = ExecutionLimits::new(symbol_elements=160L).unwrap()
+  let full = StandardBlockEncoder::new(src).unwrap()
+  let split = StandardBlockEncoder::new(src, limits~).unwrap()
+  let rx = StandardBlockDecoder::new(24, 37, limits~).unwrap()
+  for i in 4..<33 {
+    let bytes = split.symbol(i).unwrap()
+    assert_eq(bytes, full.symbol(i).unwrap())
+    ignore(rx.push(i, bytes).unwrap())
+  }
+  assert_eq(rx.decode().unwrap(), Some(src))
+  let extra = full.symbol(33).unwrap()
+  ignore(
+    rx
+    .push(
+      33,
+      Bytes::makei(37, i => {
+        if i == 36 {
+          (extra[i].to_int() ^ 1).to_byte()
+        } else {
+          extra[i]
+        }
+      }),
+    )
+    .unwrap(),
+  )
+  assert_true(rx.decode() is Err(InconsistentEquations))
+}

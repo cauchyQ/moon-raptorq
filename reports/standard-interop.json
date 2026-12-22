@@ -19,8 +19,8 @@
     {
       "k": 257,
       "t": 1,
-      "encode_us": 28438.7,
-      "decode_us": 14699.4,
+      "encode_us": 190174.7,
+      "decode_us": 62318.6,
       "repair": "f3",
       "high_esi": "41",
       "recovered": true
@@ -28,8 +28,8 @@
     {
       "k": 1024,
       "t": 1,
-      "encode_us": 97511.8,
-      "decode_us": 88973.6,
+      "encode_us": 741383.7,
+      "decode_us": 691520.2999999999,
       "repair": "c6",
       "high_esi": "49",
       "recovered": true
@@ -37,8 +37,8 @@
     {
       "k": 4096,
       "t": 1,
-      "encode_us": 785904.7,
-      "decode_us": 647585.1,
+      "encode_us": 4117607.2,
+      "decode_us": 5494110,
       "repair": "f7",
       "high_esi": "4c",
       "recovered": true
@@ -46,8 +46,8 @@
     {
       "k": 56403,
       "t": 1,
-      "encode_us": 60874412.4,
-      "decode_us": 60675645.6,
+      "encode_us": 253191979.4,
+      "decode_us": 236885361,
       "repair": "61",
       "high_esi": "ca",
       "recovered": true

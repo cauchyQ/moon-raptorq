@@ -1,0 +1,7 @@
+import {
+  "cauchyQ/moon-raptorq" @rq,
+  "moonbitlang/core/env",
+  "moonbitlang/core/string",
+}
+
+pkgtype(kind: "executable")

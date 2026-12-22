@@ -62,6 +62,7 @@ fn sparse_equation(p : Parameters, id : Int32) -> Map[Int32, Int32] {
 /// introduces only inactive coefficients, so active-column incidence is static.
 /// The residual dense system is explicitly capped before allocation.
 fn sparse_solve(
+  record? : RowTape,
   rows : Array[Map[Int32, Int32]],
   data : Array[Array[Int32]],
   columns : Int32,
@@ -138,6 +139,9 @@ fn sparse_solve(
       normalized[column] = field_mul(value, inverse)
     }
     rows[selected] = normalized
+    if record is Some(t) {
+      t.record_op(selected, selected, inverse)
+    }
     scale_row(data[selected], inverse, 0)
     for row in incidence[pivot] {
       if used[row] {
@@ -162,6 +166,9 @@ fn sparse_solve(
       if coefficient_count > coefficient_limit {
         return Err(ResourceLimit("sparse coefficient budget"))
       }
+      if record is Some(t) {
+        t.record_op(row, selected, scalar)
+      }
       add_scaled(data[row], data[selected], scalar, 0)
       degrees[row] -= 1
       if degrees[row] > 0 {
@@ -177,17 +184,19 @@ fn sparse_solve(
   }
   let matrix = zero_matrix(residual_rows, inactive.length())
   let rhs : Array[Array[Int32]] = []
+  let ids = []
   let mut target = 0
   for row in 0..<rows.length() {
     if !used[row] {
       for i in 0..<inactive.length() {
         matrix[target][i] = rows[row].get(inactive[i]).unwrap_or(0)
       }
+      ids.push(row)
       rhs.push(data[row])
       target += 1
     }
   }
-  let values = match solve(matrix, rhs, inactive.length()) {
+  let values = match solve(matrix, rhs, inactive.length(), record?, ids~) {
     Err(e) => return Err(e)
     Ok(None) => return Ok(None)
     Ok(Some(v)) => v
@@ -195,12 +204,21 @@ fn sparse_solve(
   let width = data[0].length()
   let result = zero_matrix(columns, width)
   for i in 0..<inactive.length() {
+    if record is Some(t) {
+      t.outputs[inactive[i]] = ids[i]
+    }
     result[inactive[i]] = values[i]
   }
   for (column, row) in pivots {
+    if record is Some(t) {
+      t.outputs[column] = row
+    }
     let value = data[row].copy()
     for other, coefficient in rows[row] {
       if other != column {
+        if record is Some(t) {
+          t.record_op(row, t.outputs[other], coefficient)
+        }
         add_scaled(value, result[other], coefficient, 0)
       }
     }

@@ -4,7 +4,7 @@
 pub struct StandardBlockEncoder {
   priv k : Int32
   priv size : Int32
-  priv intermediate : Array[Array[Int32]]
+  priv intermediate : Array[Bytes]
 }
 
 ///|
@@ -17,7 +17,7 @@ fn validate_standard_symbols(
     return Err(InvalidParameters("requires K=1..56403 and T=1..65535"))
   }
   // Resource policy, not a restriction on which RFC parameter values are valid.
-  if parameters(k).total.to_int64() * size.to_int64() > limits.symbol_elements {
+  if parameters(k).total.to_int64() > limits.symbol_elements {
     return Err(
       ResourceLimit("intermediate symbol elements exceed execution budget"),
     )
@@ -46,25 +46,12 @@ pub fn StandardBlockEncoder::new(
   }
   let p = parameters(k)
   let rows = sparse_constraints(p)
-  let rhs = zero_matrix(p.ldpc + p.hdpc, size)
+  let inputs = Array::make(p.ldpc + p.hdpc, b"")
   for id in 0..<p.extended {
     rows.push(sparse_equation(p, id))
-    rhs.push(
-      if id < k {
-        payload_row(symbols[id])
-      } else {
-        Array::make(size, 0)
-      },
-    )
+    inputs.push(if id < k { symbols[id] } else { b"" })
   }
-  match
-    sparse_solve(
-      rows,
-      rhs,
-      p.total,
-      limits.dense_entries,
-      coefficient_limit=limits.sparse_entries,
-    ) {
+  match stripe_solve(rows, inputs, p, size, limits, None) {
     Err(e) => Err(e)
     Ok(None) => Err(InconsistentEquations)
     Ok(Some(intermediate)) => Ok({ k, size, intermediate, })
@@ -81,7 +68,16 @@ pub fn StandardBlockEncoder::symbol(
   }
   let p = parameters(self.k)
   let id = if esi < self.k { esi } else { esi + p.extended - self.k }
-  Ok(encoded_payload(p, self.intermediate, id, self.size))
+  let indices = encoding_indices(p, id)
+  let out = @buffer.Buffer::Buffer()
+  for i in 0..<self.size {
+    let mut x = 0
+    for index in indices {
+      x = x ^ self.intermediate[index][i].to_int()
+    }
+    out.write_byte(x.to_byte())
+  }
+  Ok(out.to_bytes())
 }
 
 ///|
@@ -165,33 +161,15 @@ pub fn StandardBlockDecoder::decode(
   }
   let p = parameters(self.k)
   let rows = sparse_constraints(p)
-  let rhs = zero_matrix(p.ldpc + p.hdpc, self.size)
+  let rhs = Array::make(p.ldpc + p.hdpc, b"")
   for id in self.k..<p.extended {
     rows.push(sparse_equation(p, id))
-    rhs.push(Array::make(self.size, 0))
+    rhs.push(b"")
   }
   for esi, payload in self.symbols {
     let id = if esi < self.k { esi } else { esi + p.extended - self.k }
     rows.push(sparse_equation(p, id))
-    rhs.push(payload_row(payload))
+    rhs.push(payload)
   }
-  match
-    sparse_solve(
-      rows,
-      rhs,
-      p.total,
-      self.limits.dense_entries,
-      coefficient_limit=self.limits.sparse_entries,
-    ) {
-    Err(e) => Err(e)
-    Ok(None) => Ok(None)
-    Ok(Some(intermediate)) =>
-      Ok(
-        Some(
-          Array::makei(self.k, id => {
-            encoded_payload(p, intermediate, id, self.size)
-          }),
-        ),
-      )
-  }
+  stripe_solve(rows, rhs, p, self.size, self.limits, Some(self))
 }

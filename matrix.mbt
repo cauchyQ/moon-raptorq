@@ -67,6 +67,8 @@ fn equation(p : Parameters, id : Int32) -> Array[Int32] {
 /// Solve A*C=D without exposing partial state. Inputs are scratch matrices.
 /// ponytail: dense bounded solver first; sparse inactivation is future work.
 fn solve(
+  record? : RowTape,
+  ids~ : Array[Int32] = [],
   matrix : Array[Array[Int32]],
   data : Array[Array[Int32]],
   columns : Int32,
@@ -84,16 +86,27 @@ fn solve(
     let old_row = matrix[rank]
     matrix[rank] = matrix[pivot]
     matrix[pivot] = old_row
+    if record is Some(_) {
+      let old = ids[rank]
+      ids[rank] = ids[pivot]
+      ids[pivot] = old
+    }
     let old_data = data[rank]
     data[rank] = data[pivot]
     data[pivot] = old_data
     let inverse = field_inverse(matrix[rank][column])
     scale_row(matrix[rank], inverse, column)
+    if record is Some(t) {
+      t.record_op(ids[rank], ids[rank], inverse)
+    }
     scale_row(data[rank], inverse, 0)
     for row in (rank + 1)..<matrix.length() {
       let scalar = matrix[row][column]
       if scalar != 0 {
         add_scaled(matrix[row], matrix[rank], scalar, column)
+        if record is Some(t) {
+          t.record_op(ids[row], ids[rank], scalar)
+        }
         add_scaled(data[row], data[rank], scalar, 0)
       }
     }
@@ -101,6 +114,9 @@ fn solve(
     rank += 1
   }
   for row in rank..<matrix.length() {
+    if record is Some(t) {
+      t.checks.push(ids[row])
+    }
     for value in data[row] {
       if value != 0 {
         return Err(InconsistentEquations)
@@ -115,6 +131,9 @@ fn solve(
     for previous in 0..<row {
       let scalar = matrix[previous][pivots[row]]
       if scalar != 0 {
+        if record is Some(t) {
+          t.record_op(ids[previous], ids[row], scalar)
+        }
         add_scaled(data[previous], data[row], scalar, 0)
         matrix[previous][pivots[row]] = 0
       }
