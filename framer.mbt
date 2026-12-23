@@ -1,7 +1,7 @@
 ///|
 /// Incremental parser for concatenated single-symbol RFC packets with the
 /// same OTI. Symbol size fixes the frame length; no extra wire bytes are added.
-struct FrameBuffer {
+priv struct FrameBuffer {
   size : Int32
   limit : Int32
   partial : Array[Byte]

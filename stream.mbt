@@ -1,6 +1,6 @@
 ///|
 /// Online row echelon form. A pivot owns its row and right-hand side.
-struct Basis {
+priv struct Basis {
   columns : Int32
   width : Int32
   rows : Array[Array[Int32]?]
