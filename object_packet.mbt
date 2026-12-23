@@ -1,9 +1,9 @@
 ///|
 /// A standard source block number plus the same 24-bit ESI and symbol bytes
 /// used by Packet. OTI is external, as specified by RFC 6330.
-pub struct ObjectPacket {
-  priv block : Int32
-  priv symbol : Packet
+struct ObjectPacket {
+  block : Int32
+  symbol : Packet
 }
 
 ///|

@@ -1,12 +1,12 @@
 ///|
 /// RFC 6330 metadata, independent of an individual codec's memory budget.
 /// Maximum F follows erratum 5548 (255 representable source blocks).
-pub struct TransmissionInfo {
-  priv length : Int64
-  priv size : Int32
-  priv blocks : Int32
-  priv subblocks : Int32
-  priv alignment : Int32
+struct TransmissionInfo {
+  length : Int64
+  size : Int32
+  blocks : Int32
+  subblocks : Int32
+  alignment : Int32
 }
 
 ///|

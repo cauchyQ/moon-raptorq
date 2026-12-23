@@ -1,9 +1,9 @@
 ///|
 /// Framing for the single-source-block API. Chunk errors are atomic; finish
 /// rejects a truncated frame and seals the reader after success.
-pub struct PacketFramer {
-  priv config : Config
-  priv buffer : FrameBuffer
+struct PacketFramer {
+  config : Config
+  buffer : FrameBuffer
 }
 
 ///|
@@ -43,9 +43,9 @@ pub fn PacketFramer::finish(self : PacketFramer) -> Result[Int32, RaptorError] {
 ///|
 /// Identical byte-stream framing with source block demultiplexing. Each frame
 /// must use a valid source block number from the object's OTI.
-pub struct ObjectFramer {
-  priv config : ObjectConfig
-  priv buffer : FrameBuffer
+struct ObjectFramer {
+  config : ObjectConfig
+  buffer : FrameBuffer
 }
 
 ///|

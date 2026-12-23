@@ -2,9 +2,9 @@
 /// Reusable linear encoding transform for objects with the same source-symbol
 /// count. Construction costs a dense solve; each object then needs only matrix
 /// products. Useful for repeated fixed-size telemetry or asset blocks.
-pub struct EncodingPlan {
-  priv source_symbols : Int32
-  priv coefficients : Array[Array[Int32]]
+struct EncodingPlan {
+  source_symbols : Int32
+  coefficients : Array[Array[Int32]]
 }
 
 ///|

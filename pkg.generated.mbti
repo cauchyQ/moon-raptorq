@@ -30,9 +30,7 @@ pub(all) struct BlockParameters {
   intermediate_symbols : Int32
 }
 
-pub struct Config {
-  // private fields
-}
+type Config
 pub fn Config::new(Int32, Int32) -> Result[Self, RaptorError]
 pub fn Config::parse_packet(Self, Bytes) -> Result[Packet, RaptorError]
 pub fn Config::serialize(Self) -> Bytes
@@ -41,9 +39,7 @@ pub fn Config::stream_storage(Self) -> StorageEstimate
 pub fn Config::symbol_size(Self) -> Int32
 pub fn Config::transfer_length(Self) -> Int32
 
-pub struct Decoder {
-  // private fields
-}
+type Decoder
 pub fn Decoder::checkpoint(Self) -> Bytes
 pub fn Decoder::decode(Self) -> Result[Bytes?, RaptorError]
 pub fn Decoder::new(Config) -> Self
@@ -51,40 +47,30 @@ pub fn Decoder::push(Self, Packet) -> Result[Bool, RaptorError]
 pub fn Decoder::push_bytes(Self, Bytes) -> Result[Bool, RaptorError]
 pub fn Decoder::received(Self) -> Int32
 
-pub struct Encoder {
-  // private fields
-}
+type Encoder
 pub fn Encoder::config(Self) -> Config
 pub fn Encoder::new(Bytes, Int32) -> Result[Self, RaptorError]
 pub fn Encoder::packet(Self, Int32) -> Result[Packet, RaptorError]
 
-pub struct EncodingPacket {
-  // private fields
-}
+type EncodingPacket
 pub fn EncodingPacket::first_esi(Self) -> Int32
 pub fn EncodingPacket::serialize(Self) -> Bytes
 pub fn EncodingPacket::source_block(Self) -> Int32
 pub fn EncodingPacket::symbols(Self) -> Array[Bytes]
 
-pub struct EncodingPlan {
-  // private fields
-}
+type EncodingPlan
 pub fn EncodingPlan::coefficient_bytes(Self) -> Int32
 pub fn EncodingPlan::encode(Self, Bytes, Int32) -> Result[Encoder, RaptorError]
 pub fn EncodingPlan::new(Int32) -> Result[Self, RaptorError]
 pub fn EncodingPlan::source_symbols(Self) -> Int32
 
-pub struct ExecutionLimits {
-  // private fields
-}
+type ExecutionLimits
 pub fn ExecutionLimits::defaults() -> Self
 pub fn ExecutionLimits::new(symbol_elements? : Int64, dense_entries? : Int32, sparse_entries? : Int32) -> Result[Self, RaptorError]
 
 type FrameBuffer
 
-pub struct ObjectConfig {
-  // private fields
-}
+type ObjectConfig
 pub fn ObjectConfig::automatic(Int32, Int32) -> Result[Self, RaptorError]
 pub fn ObjectConfig::block_config(Self, Int32) -> Result[Config, RaptorError]
 pub fn ObjectConfig::block_offset(Self, Int32) -> Result[Int32, RaptorError]
@@ -96,9 +82,7 @@ pub fn ObjectConfig::source_blocks(Self) -> Int32
 pub fn ObjectConfig::symbol_size(Self) -> Int32
 pub fn ObjectConfig::transfer_length(Self) -> Int32
 
-pub struct ObjectDecoder {
-  // private fields
-}
+type ObjectDecoder
 pub fn ObjectDecoder::active_blocks(Self) -> Int32
 pub fn ObjectDecoder::block_progress(Self, Int32) -> Result[Progress, RaptorError]
 pub fn ObjectDecoder::completed_blocks(Self) -> Int32
@@ -107,40 +91,30 @@ pub fn ObjectDecoder::new(ObjectConfig, max_active_blocks? : Int32) -> Result[Se
 pub fn ObjectDecoder::push(Self, ObjectPacket) -> Result[Bool, RaptorError]
 pub fn ObjectDecoder::push_bytes(Self, Bytes) -> Result[Bool, RaptorError]
 
-pub struct ObjectEncoder {
-  // private fields
-}
+type ObjectEncoder
 pub fn ObjectEncoder::block(Self, Int32) -> Result[Encoder, RaptorError]
 pub fn ObjectEncoder::config(Self) -> ObjectConfig
 pub fn ObjectEncoder::new(Bytes, Int32, Int32) -> Result[Self, RaptorError]
 
-pub struct ObjectFramer {
-  // private fields
-}
+type ObjectFramer
 pub fn ObjectFramer::buffered(Self) -> Int32
 pub fn ObjectFramer::finish(Self) -> Result[Int32, RaptorError]
 pub fn ObjectFramer::new(ObjectConfig, max_packets? : Int32) -> Result[Self, RaptorError]
 pub fn ObjectFramer::parsed(Self) -> Int32
 pub fn ObjectFramer::push(Self, Bytes) -> Result[Array[ObjectPacket], RaptorError]
 
-pub struct ObjectPacket {
-  // private fields
-}
+type ObjectPacket
 pub fn ObjectPacket::block(Self) -> Int32
 pub fn ObjectPacket::serialize(Self) -> Bytes
 pub fn ObjectPacket::symbol(Self) -> Packet
 
-pub struct Packet {
-  // private fields
-}
+type Packet
 pub fn Packet::id(Self) -> Int32
 pub fn Packet::new(Int32, Bytes) -> Result[Self, RaptorError]
 pub fn Packet::payload(Self) -> Bytes
 pub fn Packet::serialize(Self) -> Bytes
 
-pub struct PacketFramer {
-  // private fields
-}
+type PacketFramer
 pub fn PacketFramer::buffered(Self) -> Int32
 pub fn PacketFramer::finish(Self) -> Result[Int32, RaptorError]
 pub fn PacketFramer::new(Config, max_packets? : Int32) -> Result[Self, RaptorError]
@@ -172,17 +146,13 @@ pub(all) struct SourceBlockLayout {
   symbols : Int32
 }
 
-pub struct StandardBlockDecoder {
-  // private fields
-}
+type StandardBlockDecoder
 pub fn StandardBlockDecoder::decode(Self) -> Result[Array[Bytes]?, RaptorError]
 pub fn StandardBlockDecoder::new(Int32, Int32, source_block? : Int32, limits? : ExecutionLimits) -> Result[Self, RaptorError]
 pub fn StandardBlockDecoder::push(Self, Int32, Bytes) -> Result[Bool, RaptorError]
 pub fn StandardBlockDecoder::push_packet(Self, EncodingPacket) -> Result[Int32, RaptorError]
 
-pub struct StandardBlockEncoder {
-  // private fields
-}
+type StandardBlockEncoder
 pub fn StandardBlockEncoder::new(Array[Bytes], limits? : ExecutionLimits) -> Result[Self, RaptorError]
 pub fn StandardBlockEncoder::symbol(Self, Int32) -> Result[Bytes, RaptorError]
 
@@ -195,9 +165,7 @@ pub(all) struct StorageEstimate {
 }
 pub fn StorageEstimate::raw_total(Self) -> Int32
 
-pub struct StreamDecoder {
-  // private fields
-}
+type StreamDecoder
 pub fn StreamDecoder::checkpoint(Self) -> Bytes
 pub fn StreamDecoder::config(Self) -> Config
 pub fn StreamDecoder::decode(Self) -> Result[Bytes?, RaptorError]
@@ -213,9 +181,7 @@ pub(all) struct SubBlockLayout {
   subsymbol_size : Int32
 }
 
-pub struct TransmissionInfo {
-  // private fields
-}
+type TransmissionInfo
 pub fn TransmissionInfo::alignment(Self) -> Int32
 pub fn TransmissionInfo::block_layout(Self, Int32) -> Result[SourceBlockLayout, RaptorError]
 pub fn TransmissionInfo::encoding_packet(Self, Int32, Int32, Array[Bytes]) -> Result[EncodingPacket, RaptorError]

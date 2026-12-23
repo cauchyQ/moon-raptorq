@@ -2,11 +2,11 @@
 /// RFC 6330 object profile with up to 16 source blocks, N=1 and Al=1.
 /// Each block has at most 256 source symbols. This does not support sub-block
 /// interleaving or the full standard's large-block parameter range.
-pub struct ObjectConfig {
-  priv length : Int32
-  priv symbol_size : Int32
-  priv blocks : Int32
-  priv total_symbols : Int32
+struct ObjectConfig {
+  length : Int32
+  symbol_size : Int32
+  blocks : Int32
+  total_symbols : Int32
 }
 
 ///|

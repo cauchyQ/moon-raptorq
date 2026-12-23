@@ -1,8 +1,8 @@
 ///|
 /// One standard FEC payload ID followed by exactly one encoding symbol.
-pub struct Packet {
-  priv id : Int32
-  priv payload : Bytes
+struct Packet {
+  id : Int32
+  payload : Bytes
 }
 
 ///|

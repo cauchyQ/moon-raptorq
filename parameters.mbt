@@ -11,10 +11,10 @@ pub(all) enum RaptorError {
 
 ///|
 /// Validated single-block, single-subblock RFC 6330 profile.
-pub struct Config {
-  priv length : Int32
-  priv symbol_size : Int32
-  priv source_symbols : Int32
+struct Config {
+  length : Int32
+  symbol_size : Int32
+  source_symbols : Int32
 }
 
 ///|

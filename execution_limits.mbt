@@ -1,9 +1,9 @@
 ///|
 /// Element budgets for the sparse execution path. These are not RSS estimates.
-pub struct ExecutionLimits {
-  priv symbol_elements : Int64
-  priv dense_entries : Int32
-  priv sparse_entries : Int32
+struct ExecutionLimits {
+  symbol_elements : Int64
+  dense_entries : Int32
+  sparse_entries : Int32
 }
 
 ///|

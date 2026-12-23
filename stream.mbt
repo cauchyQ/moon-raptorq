@@ -100,10 +100,10 @@ pub fn Progress::remaining(self : Progress) -> Int32 {
 ///|
 /// Bounded incremental GF(256) receiver. Each packet is reduced once; repeated
 /// decode calls do not rebuild or eliminate the full constraint matrix.
-pub struct StreamDecoder {
-  priv config : Config
-  priv basis : Basis
-  priv packets : Array[Packet]
+struct StreamDecoder {
+  config : Config
+  basis : Basis
+  packets : Array[Packet]
 }
 
 ///|

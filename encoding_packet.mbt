@@ -1,9 +1,9 @@
 ///|
 /// RFC 6330 packet: one payload ID followed by consecutive encoding symbols.
-pub struct EncodingPacket {
-  priv block : Int32
-  priv first : Int32
-  priv symbols : Array[Bytes]
+struct EncodingPacket {
+  block : Int32
+  first : Int32
+  symbols : Array[Bytes]
 }
 
 ///|

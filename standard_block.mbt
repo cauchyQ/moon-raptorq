@@ -1,10 +1,10 @@
 ///|
 /// Large-block execution path. Symbols are supplied in RFC interleaved order;
 /// TransmissionInfo.source_symbol performs object-to-symbol layout conversion.
-pub struct StandardBlockEncoder {
-  priv k : Int32
-  priv size : Int32
-  priv intermediate : Array[Bytes]
+struct StandardBlockEncoder {
+  k : Int32
+  size : Int32
+  intermediate : Array[Bytes]
 }
 
 ///|
@@ -81,12 +81,12 @@ pub fn StandardBlockEncoder::symbol(
 }
 
 ///|
-pub struct StandardBlockDecoder {
-  priv k : Int32
-  priv size : Int32
-  priv block : Int32
-  priv limits : ExecutionLimits
-  priv symbols : Map[Int32, Bytes]
+struct StandardBlockDecoder {
+  k : Int32
+  size : Int32
+  block : Int32
+  limits : ExecutionLimits
+  symbols : Map[Int32, Bytes]
 }
 
 ///|

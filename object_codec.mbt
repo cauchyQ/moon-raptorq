@@ -1,9 +1,9 @@
 ///|
 /// Stores the original object and constructs one source-block encoder on
 /// request. Callers can release that encoder before moving to the next block.
-pub struct ObjectEncoder {
-  priv config : ObjectConfig
-  priv data : Bytes
+struct ObjectEncoder {
+  config : ObjectConfig
+  data : Bytes
 }
 
 ///|
@@ -43,14 +43,14 @@ pub fn ObjectEncoder::block(
 /// basis. An explicit active-block budget prevents interleaved arrivals from
 /// allocating all block matrices at once. Completed blocks ignore late packets;
 /// authentication and object identity remain the surrounding protocol's job.
-pub struct ObjectDecoder {
-  priv config : ObjectConfig
-  priv active_limit : Int32
-  priv decoders : Array[StreamDecoder?]
-  priv completed : Array[Bytes?]
-  priv counts : Array[Int32]
-  priv mut active : Int32
-  priv mut done : Int32
+struct ObjectDecoder {
+  config : ObjectConfig
+  active_limit : Int32
+  decoders : Array[StreamDecoder?]
+  completed : Array[Bytes?]
+  counts : Array[Int32]
+  mut active : Int32
+  mut done : Int32
 }
 
 ///|

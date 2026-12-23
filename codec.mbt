@@ -1,8 +1,8 @@
 ///|
 /// Immutable encoder retaining intermediate symbols for on-demand repairs.
-pub struct Encoder {
-  priv config : Config
-  priv intermediate : Array[Array[Int32]]
+struct Encoder {
+  config : Config
+  intermediate : Array[Array[Int32]]
 }
 
 ///|
@@ -60,9 +60,9 @@ pub fn Encoder::packet(
 
 ///|
 /// Bounded receiver with duplicate checking and no hidden decode on insertion.
-pub struct Decoder {
-  priv config : Config
-  priv packets : Array[Packet]
+struct Decoder {
+  config : Config
+  packets : Array[Packet]
 }
 
 ///|
