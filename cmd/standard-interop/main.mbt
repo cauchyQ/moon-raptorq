@@ -12,7 +12,9 @@ fn main raise {
     )
     return
   }
-  let counts = if @env.get_env_var("RAPTORQ_STANDARD_QUICK") == Some("1") {
+  let counts = if @env.get_env_var("RAPTORQ_STANDARD_K") is Some(k) {
+    [@string.parse_int(k)]
+  } else if @env.get_env_var("RAPTORQ_STANDARD_QUICK") == Some("1") {
     [257, 1024, 4096]
   } else {
     [257, 1024, 4096, 56403]

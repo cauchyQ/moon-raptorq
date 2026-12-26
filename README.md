@@ -8,6 +8,8 @@
 
 ### 全参数表实验
 
+Native 与 Rust raptorq 2.0.0 在全部 477 个 K′ 上完成[双向恢复](reports/table-interop.jsonl)。每隔 10 个源符号丢弃一个，从 ESI=K′ 起取修复符号，额外接收 16 个。双方生成的 547,623 个单字节修复符号全部一致。[复现方法及求解器说明](docs/RFC6330-整改与符合性.md)。
+
 已完成[全表实测](reports/recovery-table.jsonl)。477 个 K′ 各跑 8 轮，源符号长度为 1 字节。使用互异 ESI 时，K′、K′+1、K′+2 档分别有 19、0、0 次恢复失败。样本量不足以证明单个参数的统计失败率。Actions 的 Full recovery table experiment 可按 16 个分片复跑。
 
 本地运行 `moon build --release --target native cmd/standard-interop` 后，执行 `python tools/verify_recovery_rates.py --binary _build/native/release/build/cmd/standard-interop/standard-interop.exe --trials 8 --output rows.jsonl --resume`。只对同一份源码和工具链续跑。完成后用 `python tools/summarize_recovery.py rows.jsonl --output checked.jsonl` 核对完整性。

@@ -6,6 +6,21 @@ permissions:
   contents: read
 
 jobs:
+  table-interop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+          python -m pip install --target .verification/reference-python2 raptorq==2.0.0
+      - run: moon update
+      - run: moon build --release --target native cmd/standard-interop --deny-warn
+      - run: python tools/verify_table_interop.py --binary _build/native/release/build/cmd/standard-interop/standard-interop.exe --output "$RUNNER_TEMP/table.jsonl"
+      - run: cmp reports/table-interop.jsonl "$RUNNER_TEMP/table.jsonl"
   tests:
     runs-on: ubuntu-latest
     strategy:
