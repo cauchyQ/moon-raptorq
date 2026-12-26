@@ -1,0 +1,40 @@
+name: Full recovery table experiment
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+      - run: echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - run: moon update
+      - run: moon build --release --target native cmd/standard-interop
+      - run: python3 tools/verify_recovery_rates.py --binary _build/native/release/build/cmd/standard-interop/standard-interop.exe --offset ${{ matrix.shard }} --stride 16 --output rows-${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rows-${{ matrix.shard }}
+          path: rows-*.jsonl
+          if-no-files-found: error
+  coverage:
+    needs: sample
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rows-*
+          merge-multiple: true
+      - run: cat rows-*.jsonl > recovery-table.jsonl
+      - run: python3 tools/verify_recovery_rates.py --output recovery-table.jsonl --verify-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-table-one-trial-per-row
+          path: recovery-table.jsonl

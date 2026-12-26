@@ -4,6 +4,16 @@
 
 项目定位、三个使用场景和交付范围见[项目申报书](moon-raptorq-项目申报书.md)。
 
+当前发布版为 0.2.2。申报时引用的 0.2.0 早于[最大组合实测](reports/large-block.md)。Native 已在 K=56403、T=65535 下验证指定丢包模式的逐字节恢复。
+
+### 全参数表实验
+
+在 Actions 手动启动 Full recovery table experiment 可按 16 个分片逐行执行。合并时核对 477 个参数、种子、试验次数与失败计数，缺行或重复会失败。每行一次只验证执行路径，不能证明统计失败率。大参数代价高，运行前请评估预算。
+
+本地运行 `moon build --release --target native cmd/standard-interop` 后，执行 `python tools/verify_recovery_rates.py --binary _build/native/release/build/cmd/standard-interop/standard-interop.exe --output rows.jsonl --resume`。只对同一份源码和工具链续跑。完成后用 `python tools/verify_recovery_rates.py --output rows.jsonl --verify-only` 核对完整性。
+
+2026-12-26 单行复核使用 K′=56403、T=1、seed=1、trials=1。在 K′、K′+1、K′+2 三个位置，去重后均恢复成功。有放回抽样三次检查均因重复 ESI 导致不同符号数不足。Native 耗时 611 秒，峰值 1234060 KiB。两种抽样口径须分别报告。
+
 本轮按 2026-11-18 审核邮件整改，最终目标改为完整 RFC 6330 符合性。新增完整参数模型、稀疏失活编解码、子块交织和多符号包接口；完整符合性尚需补齐全表恢复性质及更多独立互操作证据。详见 [整改与符合性矩阵](docs/RFC6330-整改与符合性.md)。
 
 新增路径：`TransmissionInfo` 验证完整 OTI；`StandardBlockEncoder` / `StandardBlockDecoder` 支持 K=1..56403、T=1..65535，执行预算通过 `ExecutionLimits` 配置；`EncodingPacket` 支持聚合符号。大型对象逐块处理，使用 Int64 布局偏移。运行 `moon run examples/standard --release` 查看 Al=2、N=3、多源块、聚合修复包的示例；运行 `python tools/verify_standard.py` 复核最大 K 及 Rust 双向交换。
