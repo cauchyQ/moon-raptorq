@@ -16,7 +16,7 @@ jobs:
       - run: echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
       - run: moon update
       - run: moon build --release --target native cmd/standard-interop
-      - run: python3 tools/verify_recovery_rates.py --binary _build/native/release/build/cmd/standard-interop/standard-interop.exe --offset ${{ matrix.shard }} --stride 16 --output rows-${{ matrix.shard }}.jsonl
+      - run: python3 tools/verify_recovery_rates.py --binary _build/native/release/build/cmd/standard-interop/standard-interop.exe --trials 8 --offset ${{ matrix.shard }} --stride 16 --output rows-${{ matrix.shard }}.jsonl
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -32,9 +32,9 @@ jobs:
         with:
           pattern: rows-*
           merge-multiple: true
-      - run: cat rows-*.jsonl > recovery-table.jsonl
-      - run: python3 tools/verify_recovery_rates.py --output recovery-table.jsonl --verify-only
+      - run: python3 tools/summarize_recovery.py rows-*.jsonl --output recovery-table.jsonl
+      - run: python3 tools/verify_recovery_rates.py --trials 8 --output recovery-table.jsonl --verify-only
       - uses: actions/upload-artifact@v4
         with:
-          name: full-table-one-trial-per-row
+          name: full-table-eight-trials-per-row
           path: recovery-table.jsonl

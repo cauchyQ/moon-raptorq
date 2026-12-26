@@ -45,6 +45,15 @@ pub fn StandardBlockEncoder::new(
     }
   }
   let p = parameters(k)
+  if size == 1 {
+    let ids = Array::makei(p.extended, i => i)
+    let payload = ids.map(i => if i < k { symbols[i][0].to_int() } else { 0 })
+    return match octet_solve(p, ids, payload, limits) {
+      Err(e) => Err(e)
+      Ok(None) => Err(InconsistentEquations)
+      Ok(Some(intermediate)) => Ok({ k, size, intermediate, })
+    }
+  }
   let rows = sparse_constraints(p)
   let inputs = Array::make(p.ldpc + p.hdpc, b"")
   for id in 0..<p.extended {
@@ -160,6 +169,30 @@ pub fn StandardBlockDecoder::decode(
     }
   }
   let p = parameters(self.k)
+  if self.size == 1 {
+    let ids = []
+    let payload = []
+    for id in self.k..<p.extended {
+      ids.push(id)
+      payload.push(0)
+    }
+    for esi, bytes in self.symbols {
+      ids.push(if esi < self.k { esi } else { esi + p.extended - self.k })
+      payload.push(bytes[0].to_int())
+    }
+    return match octet_solve(p, ids, payload, self.limits) {
+      Err(e) => Err(e)
+      Ok(None) => Ok(None)
+      Ok(Some(intermediate)) => {
+        let encoder : StandardBlockEncoder = {
+          k: self.k,
+          size: 1,
+          intermediate,
+        }
+        Ok(Some(Array::makei(self.k, i => encoder.symbol(i).unwrap())))
+      }
+    }
+  }
   let rows = sparse_constraints(p)
   let rhs = Array::make(p.ldpc + p.hdpc, b"")
   for id in self.k..<p.extended {

@@ -8,9 +8,9 @@
 
 ### 全参数表实验
 
-在 Actions 手动启动 Full recovery table experiment 可按 16 个分片逐行执行。合并时核对 477 个参数、种子、试验次数与失败计数，缺行或重复会失败。每行一次只验证执行路径，不能证明统计失败率。大参数代价高，运行前请评估预算。
+已完成[全表实测](reports/recovery-table.jsonl)。477 个 K′ 各跑 8 轮，源符号长度为 1 字节。使用互异 ESI 时，K′、K′+1、K′+2 档分别有 19、0、0 次恢复失败。样本量不足以证明单个参数的统计失败率。Actions 的 Full recovery table experiment 可按 16 个分片复跑。
 
-本地运行 `moon build --release --target native cmd/standard-interop` 后，执行 `python tools/verify_recovery_rates.py --binary _build/native/release/build/cmd/standard-interop/standard-interop.exe --output rows.jsonl --resume`。只对同一份源码和工具链续跑。完成后用 `python tools/verify_recovery_rates.py --output rows.jsonl --verify-only` 核对完整性。
+本地运行 `moon build --release --target native cmd/standard-interop` 后，执行 `python tools/verify_recovery_rates.py --binary _build/native/release/build/cmd/standard-interop/standard-interop.exe --trials 8 --output rows.jsonl --resume`。只对同一份源码和工具链续跑。完成后用 `python tools/summarize_recovery.py rows.jsonl --output checked.jsonl` 核对完整性。
 
 2026-12-26 单行复核使用 K′=56403、T=1、seed=1、trials=1。在 K′、K′+1、K′+2 三个位置，去重后均恢复成功。有放回抽样三次检查均因重复 ESI 导致不同符号数不足。Native 耗时 611 秒，峰值 1234060 KiB。两种抽样口径须分别报告。
 
