@@ -67,6 +67,8 @@ jobs:
       - run: python tools/verify_interop.py
       - run: python tools/verify_recovery_rates.py --limit 8 --trials 32 --check-pilot
       - run: python tools/summarize_recovery.py reports/recovery-table.jsonl --output checked.jsonl
+      - run: python tools/summarize_recovery.py reports/recovery-confirmation.jsonl --trials 32 --seed 20261227 --output confirmation.jsonl
+      - run: python tools/summarize_recovery.py reports/recovery-confirmation.jsonl --trials 32 --seed 20261227 --output confirmation.jsonl
       - run: python tools/verify_standard.py
       - run: moon run cmd/large --target wasm --release
       - run: python tools/verify_layout.py

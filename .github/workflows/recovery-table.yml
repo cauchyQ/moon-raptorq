@@ -34,6 +34,18 @@ jobs:
           merge-multiple: true
       - run: python3 tools/summarize_recovery.py rows-*.jsonl --output recovery-table.jsonl
       - run: python3 tools/verify_recovery_rates.py --trials 8 --output recovery-table.jsonl --verify-only
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --target .verification/reference-python2 raptorq==2.0.0
+      - run: python tools/replay_rank.py --input recovery-table.jsonl --output replay.jsonl
+      - run: cmp reports/rank-replay.jsonl replay.jsonl
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --target .verification/reference-python2 raptorq==2.0.0
+      - run: python tools/replay_rank.py --input recovery-table.jsonl --output replay.jsonl
+      - run: cmp reports/rank-replay.jsonl replay.jsonl
       - uses: actions/upload-artifact@v4
         with:
           name: full-table-eight-trials-per-row
