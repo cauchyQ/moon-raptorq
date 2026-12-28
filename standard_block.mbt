@@ -147,6 +147,40 @@ pub fn StandardBlockDecoder::push(
 }
 
 ///|
+/// Number of distinct accepted ESIs, including both source and repair symbols.
+pub fn StandardBlockDecoder::received(self : StandardBlockDecoder) -> Int32 {
+  self.symbols.length()
+}
+
+///|
+/// Plan a feedback round after decode returned None. Request enough unused
+/// repair ESIs for K + overhead, or one more if the current system lacks rank.
+/// This is a snapshot: callers should not run overlapping request rounds.
+pub fn StandardBlockDecoder::request_repairs(
+  self : StandardBlockDecoder,
+  overhead : Int32,
+) -> Result[Array[Int32], RaptorError] {
+  if overhead < 0 || overhead > 4096 {
+    return Err(InvalidParameters("repair overhead outside 0..4096"))
+  }
+  let count = self.received()
+  if count >= self.k + 4096 {
+    return Err(ResourceLimit("retained symbol budget K+4096"))
+  }
+  let need = (self.k + overhead - count).max(1)
+  let ids = []
+  // K <= 56403. Even skipping every retained ESI stays below 2^24.
+  let mut esi = self.k
+  while ids.length() < need {
+    if !self.symbols.contains(esi) {
+      ids.push(esi)
+    }
+    esi += 1
+  }
+  Ok(ids)
+}
+
+///|
 /// Batch recovery preserves retained input on rank deficiency or budget error.
 pub fn StandardBlockDecoder::decode(
   self : StandardBlockDecoder,

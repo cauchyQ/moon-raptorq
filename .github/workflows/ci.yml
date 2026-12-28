@@ -17,7 +17,7 @@ jobs:
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- '1.0.0-rc3+59b6157b9'
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
       - run: moonc -v 2>&1 | grep -F '1.0.0-rc3+59b6157b9'
-          python -m pip install --target .verification/reference-python2 raptorq==2.0.0
+      - run: python -m pip install --target .verification/reference-python2 raptorq==2.0.0
       - run: moon update
       - run: moon build --release --target native cmd/standard-interop --deny-warn
       - run: python tools/verify_table_interop.py --binary _build/native/release/build/cmd/standard-interop/standard-interop.exe --output "$RUNNER_TEMP/table.jsonl"
@@ -64,7 +64,7 @@ jobs:
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- '1.0.0-rc3+59b6157b9'
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
       - run: moonc -v 2>&1 | grep -F '1.0.0-rc3+59b6157b9'
-          python -m pip install --target .verification/reference-python2 raptorq==2.0.0
+      - run: python -m pip install --target .verification/reference-python2 raptorq==2.0.0
       - run: moon version --all
       - run: moon update
       - run: python tools/verify_interop.py
