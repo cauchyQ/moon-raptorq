@@ -1,0 +1,4 @@
+{"k_prime":54735,"trials":64,"seed":20261229,"distinct_failures":[1,0,0],"independent_failures":[64,64,64],"collision_failures":[64,64,64],"k_draw_collision_probability":1.0}
+{"k_prime":55289,"trials":64,"seed":20261229,"distinct_failures":[1,0,0],"independent_failures":[64,64,64],"collision_failures":[64,64,64],"k_draw_collision_probability":1.0}
+{"k_prime":55843,"trials":64,"seed":20261229,"distinct_failures":[1,0,0],"independent_failures":[64,64,64],"collision_failures":[64,64,64],"k_draw_collision_probability":1.0}
+{"k_prime":56403,"trials":64,"seed":20261229,"distinct_failures":[0,0,0],"independent_failures":[64,64,64],"collision_failures":[64,64,64],"k_draw_collision_probability":1.0}
