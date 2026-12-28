@@ -1,0 +1,16 @@
+{"k_prime":10,"trials":4096,"seed":20261228,"distinct_failures":[20,0,0],"independent_failures":[20,0,0],"collision_failures":[0,0,0],"k_draw_collision_probability":2.6822059240336783e-06}
+{"k_prime":12,"trials":4096,"seed":20261228,"distinct_failures":[21,0,0],"independent_failures":[21,0,0],"collision_failures":[0,0,0],"k_draw_collision_probability":3.933899716208867e-06}
+{"k_prime":18,"trials":4096,"seed":20261228,"distinct_failures":[23,0,0],"independent_failures":[23,0,0],"collision_failures":[0,0,0],"k_draw_collision_probability":9.11947223879361e-06}
+{"k_prime":20,"trials":4096,"seed":20261228,"distinct_failures":[13,0,0],"independent_failures":[13,0,0],"collision_failures":[0,0,0],"k_draw_collision_probability":1.1324822768638642e-05}
+{"k_prime":26,"trials":4096,"seed":20261228,"distinct_failures":[35,0,0],"independent_failures":[35,0,0],"collision_failures":[0,0,0],"k_draw_collision_probability":1.9371331739711203e-05}
+{"k_prime":30,"trials":4096,"seed":20261228,"distinct_failures":[32,0,0],"independent_failures":[32,0,0],"collision_failures":[0,0,0],"k_draw_collision_probability":2.592769954542914e-05}
+{"k_prime":32,"trials":4096,"seed":20261228,"distinct_failures":[23,0,0],"independent_failures":[23,0,0],"collision_failures":[0,0,0],"k_draw_collision_probability":2.9563485302699314e-05}
+{"k_prime":36,"trials":4096,"seed":20261228,"distinct_failures":[20,0,0],"independent_failures":[20,0,0],"collision_failures":[0,0,0],"k_draw_collision_probability":3.755024766580532e-05}
+{"k_prime":42,"trials":4096,"seed":20261228,"distinct_failures":[32,1,0],"independent_failures":[32,1,0],"collision_failures":[0,0,0],"k_draw_collision_probability":5.131832463598633e-05}
+{"k_prime":46,"trials":4096,"seed":20261228,"distinct_failures":[28,0,0],"independent_failures":[28,0,0],"collision_failures":[0,0,0],"k_draw_collision_probability":6.16889602691617e-05}
+{"k_prime":48,"trials":4096,"seed":20261228,"distinct_failures":[33,0,0],"independent_failures":[33,0,0],"collision_failures":[0,0,0],"k_draw_collision_probability":6.723184259656349e-05}
+{"k_prime":49,"trials":4096,"seed":20261228,"distinct_failures":[20,0,0],"independent_failures":[20,0,0],"collision_failures":[0,0,0],"k_draw_collision_probability":7.009267319393765e-05}
+{"k_prime":55,"trials":4096,"seed":20261228,"distinct_failures":[24,0,0],"independent_failures":[24,0,0],"collision_failures":[0,0,0],"k_draw_collision_probability":8.850907617552348e-05}
+{"k_prime":60,"trials":4096,"seed":20261228,"distinct_failures":[31,0,0],"independent_failures":[31,0,0],"collision_failures":[0,0,0],"k_draw_collision_probability":0.00010549478100487993}
+{"k_prime":62,"trials":4096,"seed":20261228,"distinct_failures":[32,0,0],"independent_failures":[33,0,0],"collision_failures":[1,0,0],"k_draw_collision_probability":0.00011270616917568923}
+{"k_prime":69,"trials":4096,"seed":20261228,"distinct_failures":[32,0,0],"independent_failures":[32,0,0],"collision_failures":[0,0,0],"k_draw_collision_probability":0.00013982291081717817}
