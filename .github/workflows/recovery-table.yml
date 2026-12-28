@@ -12,8 +12,9 @@ jobs:
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
       - uses: actions/checkout@v4
-      - run: curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+      - run: curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- '1.0.0-rc3+59b6157b9'
       - run: echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - run: moonc -v 2>&1 | grep -F '1.0.0-rc3+59b6157b9'
       - run: moon update
       - run: moon build --release --target native cmd/standard-interop
       - run: python3 tools/verify_recovery_rates.py --binary _build/native/release/build/cmd/standard-interop/standard-interop.exe --trials 8 --offset ${{ matrix.shard }} --stride 16 --output rows-${{ matrix.shard }}.jsonl
