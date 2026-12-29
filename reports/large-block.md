@@ -42,3 +42,9 @@ To repeat on Linux with GCC, GNU time and MoonBit installed, run
 `bash tools/verify_maximum.sh` from the repository root. Allow substantial RAM
 and several hours. This is one loss pattern on Native, not a maximum-size
 Rust exchange, a Wasm memory guarantee or a statistical recovery study.
+
+## Recovery evidence audit
+
+Run `python tools/recovery_bounds.py` to recompute all 1,431 rows from the four recorded trial files. CI archives the CSV. The independent-draw and distinct-identifier experiments each use their own family of 477 × 3 one-sided binomial bounds with a Bonferroni correction. The columns are separate because duplicate ESIs reduce the number of equations. Do not interpret either set of bounds as a joint guarantee across both experiments.
+
+At K′ = 56,403 the 104 distinct-identifier trials recorded no failures at any overhead. Even so, the adjusted upper bound is about 0.094 for each overhead. The independent-draw runs failed 104 times at each overhead. These records support a regression check, not a claim of full-table probabilistic compliance.

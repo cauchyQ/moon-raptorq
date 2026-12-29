@@ -72,7 +72,13 @@ jobs:
       - run: python tools/verify_recovery_rates.py --limit 8 --trials 32 --check-pilot
       - run: python tools/summarize_recovery.py reports/recovery-table.jsonl --output checked.jsonl
       - run: python tools/summarize_recovery.py reports/recovery-confirmation.jsonl --trials 32 --seed 20261227 --output confirmation.jsonl
-      - run: python tools/summarize_recovery.py reports/recovery-confirmation.jsonl --trials 32 --seed 20261227 --output confirmation.jsonl
+      - run: python tools/verify_recovery_rates.py --verify-only --offset 473 --trials 64 --seed 20261229 --output reports/recovery-large.jsonl
+      - run: python tools/verify_recovery_rates.py --verify-only --limit 16 --trials 4096 --seed 20261228 --output reports/recovery-deep.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-bounds
+          path: recovery-bounds.csv
+          if-no-files-found: error
       - run: python tools/verify_standard.py
       - run: moon run cmd/large --target wasm --release
       - run: python tools/verify_layout.py

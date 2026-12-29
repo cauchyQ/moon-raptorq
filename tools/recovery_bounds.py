@@ -77,12 +77,13 @@ def main():
                     totals[k][i] += count
                     distinct[k][i-1] += row["distinct_failures"][i-1]
     alpha = 0.05 / (3 * len(sizes))
-    print("k_prime,trials,overhead,failures,upper95,below_threshold,collision_floor,distinct_failures")
+    print("k_prime,trials,overhead,failures,upper95,below_threshold,collision_floor,distinct_failures,distinct_upper95,distinct_below_threshold")
     for k, (n, *counts) in totals.items():
         floors = collision_floor(k)
         for i, limit in enumerate((0.01, 0.0001, 0.000001)):
             bound = upper(n, counts[i], alpha)
-            print(f"{k},{n},{i},{counts[i]},{bound:.12g},{int(bound < limit)},{floors[i]:.12g},{distinct[k][i]}")
+            distinct_bound = upper(n, distinct[k][i], alpha)
+            print(f"{k},{n},{i},{counts[i]},{bound:.12g},{int(bound < limit)},{floors[i]:.12g},{distinct[k][i]},{distinct_bound:.12g},{int(distinct_bound < limit)}")
 
 
 if __name__ == "__main__":
