@@ -147,6 +147,7 @@ pub fn StandardBlockDecoder::decode(Self) -> Result[Array[Bytes]?, RaptorError]
 pub fn StandardBlockDecoder::new(Int32, Int32, source_block? : Int32, limits? : ExecutionLimits) -> Result[Self, RaptorError]
 pub fn StandardBlockDecoder::push(Self, Int32, Bytes) -> Result[Bool, RaptorError]
 pub fn StandardBlockDecoder::push_packet(Self, EncodingPacket) -> Result[Int32, RaptorError]
+pub fn StandardBlockDecoder::rank_checked_repairs(Self, Int32) -> Result[Array[Int32]?, RaptorError]
 pub fn StandardBlockDecoder::received(Self) -> Int32
 pub fn StandardBlockDecoder::request_repairs(Self, Int32) -> Result[Array[Int32], RaptorError]
 
@@ -171,6 +172,10 @@ pub fn StreamDecoder::new(Config) -> Self
 pub fn StreamDecoder::progress(Self) -> Progress
 pub fn StreamDecoder::push(Self, Packet) -> Result[Bool, RaptorError]
 pub fn StreamDecoder::push_bytes(Self, Bytes) -> Result[Bool, RaptorError]
+
+type StripePlan
+pub fn StripePlan::new(Int32, Int32, Array[Int32], Array[Int32], limits? : ExecutionLimits) -> Result[Self?, RaptorError]
+pub fn StripePlan::run(Self, Int32, Int32, (Int32, Int32, Int32) -> Result[Bytes, RaptorError], (Int32, Int32, Bytes) -> Result[Unit, RaptorError]) -> Result[Unit, RaptorError]
 
 pub(all) struct SubBlockLayout {
   offset : Int64

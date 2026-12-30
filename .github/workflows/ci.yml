@@ -81,6 +81,7 @@ jobs:
           if-no-files-found: error
       - run: python tools/verify_standard.py
       - run: moon run cmd/large --target wasm --release
+      - run: RQ_T=65535 RQ_RANGES=1 moon run cmd/large --target wasm --release
       - run: python tools/verify_layout.py
       - uses: actions/upload-artifact@v4
         with:

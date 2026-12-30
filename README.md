@@ -142,3 +142,11 @@ Windows 上，互操作脚本通过 WSL 调用 Linux Python。将参考库安装
 Apache-2.0，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。标准常量和 HDPC 递推参考 `cberner/raptorq` 的固定版本；归属和修改范围已记录。固定常量、自动生成的参考向量与手写代码分开统计，见 [代码统计](reports/source-lines.json)。
 
 项目以完整 RFC 6330 符合性为最终目标。第 5.8 节的恢复率实验可按全表分片运行，CI 执行小规模抽样。抽样口径、复现命令及统计覆盖见 [§5.8 恢复率实验](docs/RFC6330-5.8-恢复率实验.md)。
+
+### 按需恢复与补传
+
+当同一组 ESI 需要多次读写时，调用 `StripePlan::new(k, size, received, requested)`。返回 `Ok(None)` 表示当前方程不足。取得计划后用 `plan.run(start, end, read, write)` 处理每个符号内的半开字节区间，回调偏移相对于符号开头。可以乱序执行或重试，输入必须保持不变。失败时丢弃本次暂存输出。接收集合改变后重新建计划。
+
+接收端可以调用 `decoder.rank_checked_repairs(max_new)`。它检查未使用修复 ESI 的连续候选前缀能否凑足秩。空列表表示现有方程已满秩，None 表示预算内的候选不足。该操作需要额外求解时间，不保证最少补传，也无法检查未收到的载荷。补传改变了接收预算，不计入 RFC 6330 §5.8 的固定预算试验。
+
+最大参数回归可执行 `RQ_T=65535 RQ_RANGES=1 moon run cmd/large --target wasm --release`（Bash）。K=56403，丢失 5641 个源符号，用 5657 个修复符号恢复每个缺失符号的末段、首段和跨 256 字节边界的区间，各 8 字节。全量 Native 验证见 [大块报告](reports/large-block.md)。

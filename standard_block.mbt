@@ -240,3 +240,44 @@ pub fn StandardBlockDecoder::decode(
   }
   stripe_solve(rows, rhs, p, self.size, self.limits, Some(self))
 }
+
+///|
+/// Check rank before asking a sender for additional symbols. Returns None
+/// if the candidate prefix within max_new is insufficient, Some([]) when
+/// already full rank. Prefix growth is geometric, not minimum-cardinality.
+/// Does not read payloads or mutate the decoder.
+pub fn StandardBlockDecoder::rank_checked_repairs(
+  self : StandardBlockDecoder,
+  max_new : Int32,
+) -> Result[Array[Int32]?, RaptorError] {
+  let room = self.k + 4096 - self.received()
+  if max_new < 0 || max_new > room {
+    return Err(InvalidParameters("repair count exceeds remaining capacity"))
+  }
+  let ids = []
+  for id, _ in self.symbols {
+    ids.push(id)
+  }
+  let extra = []
+  let mut next = self.k
+  let mut count = (self.k - self.received()).max(0)
+  while count <= max_new {
+    while extra.length() < count {
+      if !self.symbols.contains(next) {
+        ids.push(next)
+        extra.push(next)
+      }
+      next += 1
+    }
+    match StripePlan::new(self.k, self.size, ids, [], limits=self.limits) {
+      Err(e) => return Err(e)
+      Ok(Some(_)) => return Ok(Some(extra))
+      Ok(None) => ()
+    }
+    if count == max_new {
+      break
+    }
+    count = (count * 2).max(count + 1).min(max_new)
+  }
+  Ok(None)
+}
