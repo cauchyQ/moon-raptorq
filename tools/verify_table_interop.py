@@ -28,6 +28,7 @@ def verify(task):
     env = dict(os.environ)
     env.pop("RAPTORQ_RECOVERY_K", None)
     env["RAPTORQ_STANDARD_K"] = str(k)
+    env["RAPTORQ_FEEDBACK_CHECK"] = "1"
     env[f"RAPTORQ_RUST_{k}"] = expected.hex()
     case = json.loads(subprocess.check_output([binary], env=env))
     actual = bytes.fromhex(case["repairs_hex"])
@@ -59,6 +60,7 @@ def main():
         for row in pool.map(verify, tasks):
             print(json.dumps(row, separators=(",", ":")), file=stream, flush=True)
             total += row["repairs"]
+    print(f"{len(sizes)} duplicate arrival and rank-checked feedback cases passed")
     print(f"{len(sizes)} bidirectional cases, {total} matching repair octets")
 
 
